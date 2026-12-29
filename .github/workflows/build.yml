@@ -1,0 +1,18 @@
+name: build-asi
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: Expand-Archive GTA6_Emotes_Wheel_fixed.zip -DestinationPath src
+      - name: Configure
+        run: cmake -S src/GTA6_Emotes_Wheel_VODKA/ModDev/GTA6EmotesWheel -B build -A x64 -DVICEHOOK_SIM=OFF
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GTA6EmotesWheel
+          path: build/Release/GTA6EmotesWheel.asik
